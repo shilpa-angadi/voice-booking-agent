@@ -1,8 +1,24 @@
 # voice-booking-agent
 
+[![CI](https://github.com/shilpa-angadi/voice-booking-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/voice-booking-agent/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** slot-filling parser that turns a natural-language reservation request into structured
 slots — **party size**, **day**, and **time** (canonical 24h). No model, no API — regex and small
 lexicons — measured by **per-slot accuracy** on labelled utterances, with the misses written down.
+
+## Demo
+
+<img src="assets/demo.svg" alt="voice-booking-agent demo" width="720">
+
+```console
+$ uv run vba parse "table for four this Friday at 7pm"
+party_size: 4
+day:        friday
+time:       19:00
+```
+
+A spoken booking request parsed into structured slots (party size, day, 24-hour time).
+
 
 ## What it fills
 
